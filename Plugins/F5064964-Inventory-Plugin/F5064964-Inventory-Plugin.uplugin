@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "F5064964-Inventory-Plugin",
+	"Description": "Inventory Plugin For Teeside University | Programming For Game Engine",
+	"Category": "Other",
+	"CreatedBy": "F5064964 | Hayden Thorpe ",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false
+}
