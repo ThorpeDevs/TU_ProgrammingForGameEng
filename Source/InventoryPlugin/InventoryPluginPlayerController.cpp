@@ -1,19 +1,15 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 
-#include "Variant_Platforming/PlatformingPlayerController.h"
+#include "InventoryPluginPlayerController.h"
 #include "EnhancedInputSubsystems.h"
-#include "InputMappingContext.h"
-#include "Kismet/GameplayStatics.h"
-#include "GameFramework/PlayerStart.h"
-#include "PlatformingCharacter.h"
 #include "Engine/LocalPlayer.h"
-#include "Engine/World.h"
+#include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
-#include "ProgForGamEng.h"
+#include "InventoryPlugin.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 
-void APlatformingPlayerController::BeginPlay()
+void AInventoryPluginPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -30,21 +26,21 @@ void APlatformingPlayerController::BeginPlay()
 
 		} else {
 
-			UE_LOG(LogProgForGamEng, Error, TEXT("Could not spawn mobile controls widget."));
+			UE_LOG(LogInventoryPlugin, Error, TEXT("Could not spawn mobile controls widget."));
 
 		}
 
 	}
 }
 
-void APlatformingPlayerController::SetupInputComponent()
+void AInventoryPluginPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
 	// only add IMCs for local player controllers
 	if (IsLocalPlayerController())
 	{
-		// add the input mapping context
+		// Add Input Mapping Contexts
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
 		{
 			for (UInputMappingContext* CurrentContext : DefaultMappingContexts)
@@ -64,34 +60,7 @@ void APlatformingPlayerController::SetupInputComponent()
 	}
 }
 
-void APlatformingPlayerController::OnPossess(APawn* InPawn)
-{
-	Super::OnPossess(InPawn);
-
-	// subscribe to the pawn's OnDestroyed delegate
-	InPawn->OnDestroyed.AddDynamic(this, &APlatformingPlayerController::OnPawnDestroyed);
-}
-
-void APlatformingPlayerController::OnPawnDestroyed(AActor* DestroyedActor)
-{
-	// find the player start
-	TArray<AActor*> ActorList;
-	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APlayerStart::StaticClass(), ActorList);
-
-	if (ActorList.Num() > 0)
-	{
-		// spawn a character at the player start
-		const FTransform SpawnTransform = ActorList[0]->GetActorTransform();
-
-		if (APlatformingCharacter* RespawnedCharacter = GetWorld()->SpawnActor<APlatformingCharacter>(CharacterClass, SpawnTransform))
-		{
-			// possess the character
-			Possess(RespawnedCharacter);
-		}
-	}
-}
-
-bool APlatformingPlayerController::ShouldUseTouchControls() const
+bool AInventoryPluginPlayerController::ShouldUseTouchControls() const
 {
 	// are we on a mobile platform? Should we force touch?
 	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;

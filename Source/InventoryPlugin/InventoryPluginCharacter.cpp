@@ -1,6 +1,6 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
-#include "ProgForGamEngCharacter.h"
+#include "InventoryPluginCharacter.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -10,9 +10,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
-#include "ProgForGamEng.h"
+#include "InventoryPlugin.h"
 
-AProgForGamEngCharacter::AProgForGamEngCharacter()
+AInventoryPluginCharacter::AInventoryPluginCharacter()
 {
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
@@ -50,7 +50,7 @@ AProgForGamEngCharacter::AProgForGamEngCharacter()
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
 
-void AProgForGamEngCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+void AInventoryPluginCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	// Set up action bindings
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent)) {
@@ -60,19 +60,19 @@ void AProgForGamEngCharacter::SetupPlayerInputComponent(UInputComponent* PlayerI
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 
 		// Moving
-		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AProgForGamEngCharacter::Move);
-		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AProgForGamEngCharacter::Look);
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AInventoryPluginCharacter::Move);
+		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AInventoryPluginCharacter::Look);
 
 		// Looking
-		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AProgForGamEngCharacter::Look);
+		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AInventoryPluginCharacter::Look);
 	}
 	else
 	{
-		UE_LOG(LogProgForGamEng, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
+		UE_LOG(LogInventoryPlugin, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
 	}
 }
 
-void AProgForGamEngCharacter::Move(const FInputActionValue& Value)
+void AInventoryPluginCharacter::Move(const FInputActionValue& Value)
 {
 	// input is a Vector2D
 	FVector2D MovementVector = Value.Get<FVector2D>();
@@ -81,7 +81,7 @@ void AProgForGamEngCharacter::Move(const FInputActionValue& Value)
 	DoMove(MovementVector.X, MovementVector.Y);
 }
 
-void AProgForGamEngCharacter::Look(const FInputActionValue& Value)
+void AInventoryPluginCharacter::Look(const FInputActionValue& Value)
 {
 	// input is a Vector2D
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
@@ -90,7 +90,7 @@ void AProgForGamEngCharacter::Look(const FInputActionValue& Value)
 	DoLook(LookAxisVector.X, LookAxisVector.Y);
 }
 
-void AProgForGamEngCharacter::DoMove(float Right, float Forward)
+void AInventoryPluginCharacter::DoMove(float Right, float Forward)
 {
 	if (GetController() != nullptr)
 	{
@@ -110,7 +110,7 @@ void AProgForGamEngCharacter::DoMove(float Right, float Forward)
 	}
 }
 
-void AProgForGamEngCharacter::DoLook(float Yaw, float Pitch)
+void AInventoryPluginCharacter::DoLook(float Yaw, float Pitch)
 {
 	if (GetController() != nullptr)
 	{
@@ -120,13 +120,13 @@ void AProgForGamEngCharacter::DoLook(float Yaw, float Pitch)
 	}
 }
 
-void AProgForGamEngCharacter::DoJumpStart()
+void AInventoryPluginCharacter::DoJumpStart()
 {
 	// signal the character to jump
 	Jump();
 }
 
-void AProgForGamEngCharacter::DoJumpEnd()
+void AInventoryPluginCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();

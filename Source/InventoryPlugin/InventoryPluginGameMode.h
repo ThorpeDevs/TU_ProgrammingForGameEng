@@ -4,20 +4,20 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "ProgForGamEngGameMode.generated.h"
+#include "InventoryPluginGameMode.generated.h"
 
 /**
  *  Simple GameMode for a third person game
  */
 UCLASS(abstract)
-class AProgForGamEngGameMode : public AGameModeBase
+class AInventoryPluginGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
 public:
 	
 	/** Constructor */
-	AProgForGamEngGameMode();
+	AInventoryPluginGameMode();
 };
 
 

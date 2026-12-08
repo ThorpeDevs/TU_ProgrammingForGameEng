@@ -2,9 +2,9 @@
 
 using UnrealBuildTool;
 
-public class ProgForGamEng : ModuleRules
+public class InventoryPlugin : ModuleRules
 {
-	public ProgForGamEng(ReadOnlyTargetRules Target) : base(Target)
+	public InventoryPlugin(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
@@ -24,20 +24,20 @@ public class ProgForGamEng : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"ProgForGamEng",
-			"ProgForGamEng/Variant_Platforming",
-			"ProgForGamEng/Variant_Platforming/Animation",
-			"ProgForGamEng/Variant_Combat",
-			"ProgForGamEng/Variant_Combat/AI",
-			"ProgForGamEng/Variant_Combat/Animation",
-			"ProgForGamEng/Variant_Combat/Gameplay",
-			"ProgForGamEng/Variant_Combat/Interfaces",
-			"ProgForGamEng/Variant_Combat/UI",
-			"ProgForGamEng/Variant_SideScrolling",
-			"ProgForGamEng/Variant_SideScrolling/AI",
-			"ProgForGamEng/Variant_SideScrolling/Gameplay",
-			"ProgForGamEng/Variant_SideScrolling/Interfaces",
-			"ProgForGamEng/Variant_SideScrolling/UI"
+			"InventoryPlugin",
+			"InventoryPlugin/Variant_Platforming",
+			"InventoryPlugin/Variant_Platforming/Animation",
+			"InventoryPlugin/Variant_Combat",
+			"InventoryPlugin/Variant_Combat/AI",
+			"InventoryPlugin/Variant_Combat/Animation",
+			"InventoryPlugin/Variant_Combat/Gameplay",
+			"InventoryPlugin/Variant_Combat/Interfaces",
+			"InventoryPlugin/Variant_Combat/UI",
+			"InventoryPlugin/Variant_SideScrolling",
+			"InventoryPlugin/Variant_SideScrolling/AI",
+			"InventoryPlugin/Variant_SideScrolling/Gameplay",
+			"InventoryPlugin/Variant_SideScrolling/Interfaces",
+			"InventoryPlugin/Variant_SideScrolling/UI"
 		});
 
 		// Uncomment if you are using Slate UI

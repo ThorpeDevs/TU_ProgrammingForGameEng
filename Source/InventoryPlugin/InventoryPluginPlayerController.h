@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-#include "ProgForGamEngPlayerController.generated.h"
+#include "InventoryPluginPlayerController.generated.h"
 
 class UInputMappingContext;
 class UUserWidget;
@@ -14,7 +14,7 @@ class UUserWidget;
  *  Manages input mappings
  */
 UCLASS(abstract)
-class AProgForGamEngPlayerController : public APlayerController
+class AInventoryPluginPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 	

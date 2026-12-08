@@ -3,13 +3,13 @@
 using UnrealBuildTool;
 using System.Collections.Generic;
 
-public class ProgForGamEngTarget : TargetRules
+public class InventoryPluginTarget : TargetRules
 {
-	public ProgForGamEngTarget(TargetInfo Target) : base(Target)
+	public InventoryPluginTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.V6;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_7;
-		ExtraModuleNames.Add("ProgForGamEng");
+		ExtraModuleNames.Add("InventoryPlugin");
 	}
 }
